@@ -46,7 +46,9 @@ module "ecs_ec2" {
 ## Requirements
 
 - Terraform >= 1.0
-- AWS Provider >= 3.0
+- AWS provider >= 4.12
+- Null provider >= 2.0
+- Random provider >= 2.2
 - Existing VPC and subnets
 
 ## Inputs

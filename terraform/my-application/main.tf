@@ -4,7 +4,9 @@ provider "aws" {
 
 ## Account info:
 # Get availability zones
-data "aws_availability_zones" "available" {}
+data "aws_availability_zones" "available" {
+  #checkov:skip=CKV_AWS_394: The demo discovers subnets in the selected region without a region-specific zone list.
+}
 
 # Get default VPC ID
 data "aws_vpc" "available" {
@@ -42,7 +44,7 @@ module "ecs-ec2" { # tfsec:ignore:aws-iam-no-policy-wildcards
 
   region  = var.region
   vpc_id  = data.aws_vpc.available.id
-  subnets = data.aws_subnet.this.*.id # tflint-ignore: terraform_deprecated_index
+  subnets = local.subnet_ids
 
   log_group_name = "/ecs/ecs-ec2"
 
@@ -68,7 +70,7 @@ module "ecs-fargate" {
 
   region  = var.region
   vpc_id  = data.aws_vpc.available.id
-  subnets = data.aws_subnet.this.*.id # tflint-ignore: terraform_deprecated_index
+  subnets = local.subnet_ids
 
   log_group_name = "/ecs/ecs-fargate"
 

@@ -8,8 +8,7 @@ resource "aws_s3_bucket" "this" {
   #checkov:skip=CKV_AWS_62: S3 bucket no notfication
   #checkov:skip=CKV_AWS_18: no logging access
   #checkov:skip=CKV2_AWS_6: no public access
-  #checkov:skip=CKV2_AWS_62: no auto rotation
-  #checkov:skip=CKV2_AWS_62: notification
+  #checkov:skip=CKV2_AWS_62: This demo bucket does not send event notifications.
   #checkov:skip=CKV_AWS_144: no cross region replication
   #checkov:skip=CKV_AWS_145: encrypted by KMS
   #checkov:skip=CKV_AWS_21: no versioning
@@ -23,15 +22,12 @@ resource "aws_s3_bucket" "this" {
   }
 }
 
-data "aws_s3_bucket" "common" { # tflint-ignore: terraform_required_providers
+data "aws_s3_bucket" "common" {
   count  = terraform.workspace == local.common_workspace ? 0 : 1
   bucket = "andgineer-bucket"
 }
 
 output "bucket_name" {
-  value = coalesce(join("", aws_s3_bucket.this.*.bucket), join("", data.aws_s3_bucket.common.*.bucket)) # tflint-ignore: terraform_deprecated_index
-  # The coalesce function returns the first non-empty value.
-  # The join function is used to handle the list of values returned by the count parameter,
-  # so that only a single string value is returned.
+  value       = one(concat(aws_s3_bucket.this[*].bucket, data.aws_s3_bucket.common[*].bucket))
   description = "The name of the bucket"
 }
