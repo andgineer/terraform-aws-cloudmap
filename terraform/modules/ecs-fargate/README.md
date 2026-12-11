@@ -48,7 +48,7 @@ module "ecs_fargate" {
 ## Requirements
 
 - Terraform >= 1.0
-- AWS Provider >= 3.0
+- AWS provider >= 4.43
 - Existing VPC and subnets
 
 ## Inputs

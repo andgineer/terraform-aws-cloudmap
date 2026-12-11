@@ -1,4 +1,4 @@
-resource "random_password" "db" { # tflint-ignore: terraform_required_providers
+resource "random_password" "db" {
   length  = 22
   special = false
 }
@@ -83,7 +83,7 @@ resource "aws_rds_cluster" "database" { # tfsec:ignore:aws-rds-encrypt-cluster-s
 }
 
 # is necessary for serverless v2 only
-resource "aws_rds_cluster_instance" "orthanc" { # tflint-ignore: terraform_required_providers # tfsec:ignore:aws-rds-enable-performance-insights
+resource "aws_rds_cluster_instance" "orthanc" { # tfsec:ignore:aws-rds-enable-performance-insights
   #checkov:skip=CKV_AWS_118: do not want to mess with monitoring ARN for the detailed monitoring
   #checkov:skip=CKV_AWS_353: no need for performance insights
   #checkov:skip=CKV_AWS_354: no encryption for performance insights
@@ -98,7 +98,7 @@ resource "aws_rds_cluster_instance" "orthanc" { # tflint-ignore: terraform_requi
   tags = var.tags
 }
 
-resource "null_resource" "db_is_ready" { # tflint-ignore: terraform_required_providers
+resource "null_resource" "db_is_ready" {
   triggers = {
     cluster_id = aws_rds_cluster.database.id
   }

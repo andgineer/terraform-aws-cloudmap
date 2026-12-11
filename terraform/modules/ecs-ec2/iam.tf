@@ -106,7 +106,7 @@ resource "aws_iam_policy" "ecs_instance" {
   policy      = data.aws_iam_policy_document.ecs_instance.json
 }
 
-resource "aws_iam_role" "ecs_instance" { # tflint-ignore: terraform_required_providers
+resource "aws_iam_role" "ecs_instance" {
   name               = "${var.ecs_name}_ecs_instance"
   assume_role_policy = data.aws_iam_policy_document.assume_base.json
 
@@ -118,7 +118,7 @@ resource "aws_iam_role_policy_attachment" "ecs_instance_managed" {
   policy_arn = data.aws_iam_policy.amazon_ec2_container_service_for_ec2_role.arn
 }
 
-resource "aws_iam_role_policy_attachment" "ecs_instance_custom" { # tflint-ignore: terraform_required_providers
+resource "aws_iam_role_policy_attachment" "ecs_instance_custom" {
   role       = aws_iam_role.ecs_instance.name
   policy_arn = aws_iam_policy.ecs_instance.arn
 }

@@ -30,7 +30,6 @@ data "aws_iam_policy_document" "base" {
 
 # ============================== ECS Task Execution Role ==============================
 #data "aws_iam_policy_document" "ecs_task_execution" {
-#  #checkov:skip=CKV_AWS_111:
 #
 #  # CloudWatch
 #  statement {
@@ -82,7 +81,7 @@ resource "aws_iam_policy" "ecs_instance" {
   policy      = data.aws_iam_policy_document.ecs_instance.json
 }
 
-resource "aws_iam_role" "ecs_instance" { # tflint-ignore: terraform_required_providers
+resource "aws_iam_role" "ecs_instance" {
   name               = "${var.ecs_name}_ecs_instance"
   assume_role_policy = data.aws_iam_policy_document.base.json
 
@@ -99,7 +98,7 @@ resource "aws_iam_role_policy_attachment" "ecs_instance_rds" {
   policy_arn = data.aws_iam_policy.rds_full_access.arn
 }
 
-resource "aws_iam_role_policy_attachment" "ecs_instance_custom" { # tflint-ignore: terraform_required_providers
+resource "aws_iam_role_policy_attachment" "ecs_instance_custom" {
   role       = aws_iam_role.ecs_instance.name
   policy_arn = aws_iam_policy.ecs_instance.arn
 }
