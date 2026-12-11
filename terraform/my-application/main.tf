@@ -4,7 +4,9 @@ provider "aws" {
 
 ## Account info:
 # Get availability zones
-data "aws_availability_zones" "available" {}
+data "aws_availability_zones" "available" {
+  #checkov:skip=CKV_AWS_394: The demo discovers subnets in the selected region without a region-specific zone list.
+}
 
 # Get default VPC ID
 data "aws_vpc" "available" {

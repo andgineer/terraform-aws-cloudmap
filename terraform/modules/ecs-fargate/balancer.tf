@@ -19,6 +19,7 @@ resource "aws_alb" "this" { # tfsec:ignore:aws-elb-drop-invalid-headers
 
 resource "aws_alb_listener" "this" {
   #checkov:skip=CKV_AWS_2:
+  #checkov:skip=CKV_AWS_103: This demo listener uses HTTP and has no TLS policy.
   load_balancer_arn = aws_alb.this.arn
   port              = 80
   protocol          = "HTTP" # tfsec:ignore:aws-elb-http-not-used

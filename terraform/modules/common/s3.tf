@@ -8,7 +8,7 @@ resource "aws_s3_bucket" "this" {
   #checkov:skip=CKV_AWS_62: S3 bucket no notfication
   #checkov:skip=CKV_AWS_18: no logging access
   #checkov:skip=CKV2_AWS_6: no public access
-  #checkov:skip=CKV2_AWS_62: no auto rotation
+  #checkov:skip=CKV2_AWS_62: This demo bucket does not send event notifications.
   #checkov:skip=CKV_AWS_144: no cross region replication
   #checkov:skip=CKV_AWS_145: encrypted by KMS
   #checkov:skip=CKV_AWS_21: no versioning
